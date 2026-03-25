@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Padel Live</title>
+</head>
+<body>
+
+<h1>Score en direct</h1>
+
+<h2>Match 1</h2>
+Equipe A : <span id="scoreA1">0</span><br>
+Equipe B : <span id="scoreB1">0</span>
+
+<h2>Match 2</h2>
+Equipe A : <span id="scoreA2">0</span><br>
+Equipe B : <span id="scoreB2">0</span>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDa2ISGfzO_rUPZosSjecBOozjikgvJGXY",
+  authDomain: "tournoi-padel.firebaseapp.com",
+  databaseURL: "https://tournoi-padel-default-rtdb.firebaseio.com",
+  projectId: "tournoi-padel",
+  storageBucket: "tournoi-padel.firebasestorage.app",
+  messagingSenderId: "388812946660",
+  appId: "1:388812946660:web:a29ef7b7309c357a5a00f1"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// MATCH 1
+onValue(ref(db, "match1"), (snapshot) => {
+  const data = snapshot.val();
+  document.getElementById("scoreA1").innerText = data.scoreA;
+  document.getElementById("scoreB1").innerText = data.scoreB;
+});
+
+// MATCH 2
+onValue(ref(db, "match2"), (snapshot) => {
+  const data = snapshot.val();
+  if(data){
+    document.getElementById("scoreA2").innerText = data.scoreA;
+    document.getElementById("scoreB2").innerText = data.scoreB;
+  }
+});
+
+</script>
+
+</body>
+</html>
